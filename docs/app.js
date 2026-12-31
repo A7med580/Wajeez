@@ -2,7 +2,7 @@ import { compile, estimateTokens } from './wajeez.js';
 
 const STRINGS = {
   ar: {
-    install: 'ثبّتها',
+    install: 'ثبّتها على جهازك',
     eyebrow: 'مجاني · بدون حساب · بدون سيرفر',
     h1a: 'قولها على راحتك،',
     h1b: 'وابعتها باختصار.',
@@ -24,16 +24,16 @@ const STRINGS = {
     copy: 'انسخ',
     copied: 'اتنسخ ✓',
     reset: 'من الأول',
-    matters: 'التوفير الأكبر مش في عدد التوكنز: البرومبت الغامض بيجيب إجابة غلط وإعادة، والمنظم مبيجيبش. الرقم اللي فوق مقاس، ومش مخترع.',
+    matters: 'التوفير الحقيقي مش في عدد التوكنز: البرومبت الغامض بيرجع بإجابة غلط فتطلب تاني، والمنظم بيوصل من أول مرة. والرقم اللي فوق مقاس، مش مخترع.',
     howTitle: 'بتشتغل إزاي',
     how1t: 'اكتب أو اتكلم',
     how1d: 'بالعربي أو الإنجليزي، وبالطريقة اللي بتحبها. مفيش قواعد.',
-    how2t: 'بنشيل الحشو',
-    how2d: 'التحيات والتكرار والكلام الزيادة بيتشالوا، والمصطلح الإنجليزي الصح بيتحط مكان المصري.',
+    how2t: 'راجع قبل ما يتقفل',
+    how2d: 'النص اللي اتسمع بيظهرلك، تعدله أو تسجله تاني، وما بيتقفلش غير لما توافق.',
     how3t: 'تاخد برومبت',
     how3d: 'برومبت واحد منظم، وعدد التوكنز قبل وبعد، والموديل المناسب مع سبب اختياره.',
     proofLabel: 'من تجربة حقيقية',
-    proofNote: 'توكن، بعد ما اتشال ١٧ حشو و٥ مصطلحات اتظبطت',
+    proofNote: 'نفس الطلب: اتشال منه ١٧ حشوة، والقيود والمخرجات اتفصلوا في سطور لوحدهم.',
     qaTitle: 'أسئلة سريعة',
     q1: 'مجاني؟', a1: 'أيوه، ومفيش نسخة مدفوعة ولا اشتراك.',
     q2: 'محتاج مفتاح أو حساب؟', a2: 'مش لازم. التطبيق شغال من غير مفتاح. لو عايز البرومبت يطلع إنجليزي، بتحط مفتاح Groq المجاني مرة واحدة وبيتخزن على جهازك.',
@@ -56,7 +56,7 @@ const STRINGS = {
     fieldLabels: { Role: 'الدور', Task: 'المطلوب', Constraints: 'الشروط', Output: 'الناتج', Success: 'معايير النجاح', Example: 'مثال' },
   },
   en: {
-    install: 'Install',
+    install: 'Install on your device',
     eyebrow: 'Free · no account · no server',
     h1a: 'Say it messy,',
     h1b: 'send it lean.',
@@ -78,16 +78,16 @@ const STRINGS = {
     copy: 'Copy',
     copied: 'Copied ✓',
     reset: 'Start over',
-    matters: 'The bigger saving is not the token count: a vague prompt buys a wrong answer and a retry, a structured one does not. The number above is measured, not invented.',
+    matters: 'The real saving is not the token count: a vague prompt comes back wrong and you ask again, while a structured one lands the first time. The number above is measured, not invented.',
     howTitle: 'How it works',
     how1t: 'Type or speak',
     how1d: 'Arabic or English, however you actually talk. No rules.',
-    how2t: 'The noise goes',
-    how2d: 'Greetings, repetition and filler come out, and the Egyptian tech word becomes the English term the industry uses.',
+    how2t: 'Review before it locks',
+    how2d: 'What was heard shows up for you to edit or record again, and nothing is final until you confirm.',
     how3t: 'One prompt',
     how3d: 'A structured prompt, the token count before and after, and the model that fits with the reason.',
     proofLabel: 'From a real run',
-    proofNote: 'tokens, after 17 filler phrases and 5 glossary terms were fixed',
+    proofNote: 'The same request: 17 filler phrases removed, and the constraints and the deliverable pulled out into their own lines.',
     qaTitle: 'Quick questions',
     q1: 'Is it free?', a1: 'Yes, and there is no paid tier or subscription.',
     q2: 'Do I need a key or an account?', a2: 'Not to use it. The app runs with no key. If you want the prompt written in English, you add a free Groq key once and it stays on your device.',
@@ -117,7 +117,7 @@ const el = {
   result: $('result'), fields: $('fields'), before: $('before'), after: $('after'),
   saved: $('saved'), model: $('model'), provider: $('provider'), why: $('why'),
   copy: $('copy'), reset: $('reset'), lang: $('lang'), recPill: $('rec-pill'),
-  install: $('install'), top: document.querySelector('.top'), inputCard: document.querySelector('.input'),
+  install: $('install'), top: document.querySelector('.top'), inputCard: document.querySelector('.tool'),
   review: $('review'), again: $('again'), confirm: $('confirm'), writer: $('writer'),
   keyrow: $('keyrow'), key: $('key'), savekey: $('savekey'),
 };
@@ -129,13 +129,14 @@ const LLM = {
   model: 'openai/gpt-oss-20b',
   name: 'Groq · gpt-oss-20b',
   system: [
-    'You turn a messy request into one clean, lean prompt in English.',
-    'The request may be Egyptian Arabic, Modern Standard Arabic, rough English, or a mix.',
-    'Keep every requirement, constraint, name, number, file name and technical term the person stated.',
+    'You rewrite a messy request as one clean, lean prompt in English, for an AI assistant to act on.',
+    'Write every line as a complete sentence: "You are a senior Python developer." not "Role: Python Developer".',
+    'Keep every requirement, constraint, name, number, file name and technical term the person stated, in their own sense.',
+    'Never add a requirement, library, tool, file or number the person did not name. If they did not name a library, do not name one.',
     'Drop greetings, filler, hedging, repetition and thanks.',
-    'Never invent a requirement they did not state, and never add a preamble or an explanation.',
-    'Output the prompt only, as short labelled lines: Role, Task, Constraints, Output, Done when.',
-    'Leave a label out when the person said nothing for it. Keep it under 120 words.',
+    'Output only the prompt, as labelled lines: Role, Task, Constraints, Output, Done when.',
+    'Leave out a label when the person said nothing for it.',
+    'Under 120 words. No preamble, no explanation, no markdown fences.',
   ].join(' '),
 };
 
@@ -245,7 +246,8 @@ function paint(result, { scroll = true } = {}) {
 
   el.model.textContent = result.recommendation.model;
   el.provider.textContent = result.recommendation.provider;
-  el.why.textContent = result.recommendation.why;
+  const rec = result.recommendation || {};
+  el.why.textContent = lang === 'ar' && rec.whyAr ? rec.whyAr : (rec.why || '');
   el.why.dir = 'auto';
   el.copy.textContent = t('copy');
   el.copy.classList.remove('done');
@@ -355,7 +357,7 @@ async function run(fromConfirm) {
 
 function grow() {
   el.text.style.height = 'auto';
-  el.text.style.height = Math.min(el.text.scrollHeight, 220) + 'px';
+  el.text.style.height = Math.min(el.text.scrollHeight + 18, 520) + 'px';
 }
 
 el.form.addEventListener('submit', (event) => {
@@ -556,7 +558,7 @@ el.install.addEventListener('click', async () => {
 // ---------------------------------------------------------------- boot
 
 const SAMPLE = {
-  ar: 'بص يا معلم انا عندي مشروع صغير كده عبارة عن سكربت بايثون بيقرا شيت اكسيل فيه بيانات العملاء وانا عايزه ينضف البيانات دي يعني يشيل المسافات الزيادة ويرتب الارقام ويشيل التكرار وبعدين يطلعلي تقرير بسيط بالعربي بس مش عايزه يطول اوي يعني صفحة واحدة كفاية وكمان لو فيه ايميل غلط يقولي عليه وبلاش تستخدم مكتبات كتير ولو سمحت متكتبش شرح زيادة انا عايز الكود بس وشكرا',
+  ar: 'بص يا معلم انا عندي مشروع صغير كده عبارة عن سكربت بايثون بيقرا شيت إكسل فيه بيانات العملاء وانا عايزه ينضف البيانات دي يعني يشيل المسافات الزيادة ويرتب الأرقام ويشيل التكرار وبعدين يطلعلي تقرير بسيط بالعربي بس مش عايزه يطول اوي يعني صفحة واحدة كفاية وكمان لو فيه إيميل غلط يقولي عليه وبلاش تستخدم مكتبات كتير ولو سمحت متكتبش شرح زيادة انا عايز الكود بس وشكرا',
   en: 'hey so basically i was wondering if you could maybe help me write a python script that reads an excel file with customer data and cleans it up, like remove extra spaces, fix the numbers, remove duplicates, and then also give me a short report about it in english, one page max, and please do not use too many libraries, and honestly just give me the code, thanks so much',
 };
 
@@ -566,11 +568,14 @@ if (params.get('lang') === 'en') lang = 'en';
 const draft = localStorage.getItem('wajeez.draft');
 if (draft) el.text.value = draft;
 grow();
+// the field is measured before the Arabic font lands, so measure again after it does
+if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => grow());
 applyLanguage();
 
 if (params.has('demo')) {
   el.text.value = SAMPLE[lang];
   grow();
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => grow());
   try { paint(compile(el.text.value, { shape: 'ar' }), { scroll: false }); } catch (error) { console.error(error); }
 } else if (params.get('q')) {
   el.text.value = params.get('q');

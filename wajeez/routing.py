@@ -23,6 +23,7 @@ class Recommendation:
     model: str
     provider: str
     why: str
+    why_ar: str = ""
     alternates: list = field(default_factory=list)
     table_version: str = ""
     checked_on: str = ""
@@ -33,6 +34,7 @@ class Recommendation:
             "model": self.model,
             "provider": self.provider,
             "why": self.why,
+            "why_ar": self.why_ar,
             "alternates": self.alternates,
             "table_version": self.table_version,
             "checked_on": self.checked_on,
@@ -97,6 +99,7 @@ def recommend(task_type: str = "", language: str = "", has_image: bool = False,
         model=pick.get("model", ""),
         provider=pick.get("provider", ""),
         why=pick.get("why", ""),
+        why_ar=pick.get("why_ar", ""),
         alternates=entry.get("alternates", []),
         table_version=table.get("table_version", ""),
         checked_on=table.get("checked_on", ""),

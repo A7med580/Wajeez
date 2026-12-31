@@ -1001,7 +1001,8 @@ export const DATA = {
     "pick": {
      "model": "GPT-6.3 Astra",
      "provider": "OpenAI",
-     "why": "First on agentic coding, frontend and debugging in the December 2026 rankings, and first on terminal-bench style runs among the models compared."
+     "why": "First on agentic coding, frontend and debugging in the December 2026 rankings, and first on terminal-bench style runs among the models compared.",
+     "why_ar": "الأول في كتابة الكود والفرونت إند وتصحيح الأخطاء في ترتيب ديسمبر ٢٠٢٦."
     },
     "alternates": [
      {
@@ -1021,7 +1022,8 @@ export const DATA = {
     "pick": {
      "model": "Gemini 4 Neon",
      "provider": "Google",
-     "why": "Unified 1M-token context and first on long context, grounded RAG and document summarisation in the December 2026 rankings."
+     "why": "Unified 1M-token context and first on long context, grounded RAG and document summarisation in the December 2026 rankings.",
+     "why_ar": "بياخد مليون توكن مرة واحدة، والأول في الملفات الطويلة والتلخيص في ترتيب ديسمبر ٢٠٢٦."
     },
     "alternates": [
      {
@@ -1041,7 +1043,8 @@ export const DATA = {
     "pick": {
      "model": "Gemini 3.8 Flash",
      "provider": "Google",
-     "why": "Free tier, fast, and strong enough for short work. There is no reason to pay for a one-paragraph answer."
+     "why": "Free tier, fast, and strong enough for short work. There is no reason to pay for a one-paragraph answer.",
+     "why_ar": "مجاني وسريع وكفاية للشغل القصير، ومفيش سبب تدفع في مقابل إجابة فقرة."
     },
     "alternates": [
      {
@@ -1061,7 +1064,8 @@ export const DATA = {
     "pick": {
      "model": "Gemini 3.8 Flash",
      "provider": "Google",
-     "why": "First on vision and documents, and first on charts and diagrams, with a free tier."
+     "why": "First on vision and documents, and first on charts and diagrams, with a free tier.",
+     "why_ar": "الأول في الصور والمستندات والرسوم البيانية، وفيه باقة مجانية."
     },
     "alternates": [
      {
@@ -1081,7 +1085,8 @@ export const DATA = {
     "pick": {
      "model": "Gemini 3.8 Flash",
      "provider": "Google",
-     "why": "Free tier, 1M context and solid MSA and Egyptian handling. Arabic costs more tokens than English for the same meaning, so a free tier with a large context is the practical default."
+     "why": "Free tier, 1M context and solid MSA and Egyptian handling. Arabic costs more tokens than English for the same meaning, so a free tier with a large context is the practical default.",
+     "why_ar": "مجاني، وسياقه مليون توكن، وبيتعامل كويس مع الفصحى والمصري. العربي بيكلف توكنز أكتر من الإنجليزي، فباقة مجانية بسياق كبير هي الاختيار العملي."
     },
     "alternates": [
      {
@@ -1101,7 +1106,8 @@ export const DATA = {
     "pick": {
      "model": "GLM 5.3 Flash",
      "provider": "Z.ai or OpenRouter",
-     "why": "Best value in the rankings, first on JSON and schema output, open weights so it can also run locally."
+     "why": "Best value in the rankings, first on JSON and schema output, open weights so it can also run locally.",
+     "why_ar": "أحسن قيمة في الترتيب، والأول في JSON والمخططات، ومفتوح المصدر فيقدر يشتغل على جهازك."
     },
     "alternates": [
      {

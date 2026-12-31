@@ -2,18 +2,34 @@
   "table_version": "2026-12-31",
   "checked_on": "2026-12-31",
   "how_to_edit": "This file is advice, not code. Change a pick, an alternate or a why and the tool follows. A local copy at $WAJEEZ_HOME/models.json overrides any category here without touching the installed package.",
-  "priority": ["vision", "cheap_bulk", "long_document", "coding", "arabic_heavy", "quick_chat"],
+  "priority": [
+    "vision",
+    "cheap_bulk",
+    "long_document",
+    "coding",
+    "arabic_heavy",
+    "quick_chat"
+  ],
   "categories": {
     "coding": {
       "when": "code, a script, a bug, a query, a repo change",
       "pick": {
         "model": "GPT-6.3 Astra",
         "provider": "OpenAI",
-        "why": "First on agentic coding, frontend and debugging in the December 2026 rankings, and first on terminal-bench style runs among the models compared."
+        "why": "First on agentic coding, frontend and debugging in the December 2026 rankings, and first on terminal-bench style runs among the models compared.",
+        "why_ar": "الأول في كتابة الكود والفرونت إند وتصحيح الأخطاء في ترتيب ديسمبر ٢٠٢٦."
       },
       "alternates": [
-        {"model": "Claude Fable 5.2", "provider": "Anthropic", "why": "Within two points on agentic coding and better at long multi-step tool use, but notably more expensive."},
-        {"model": "openai/gpt-oss-120b", "provider": "Groq", "why": "Free tier with no card, 128K context. Enough for small edits and explanations."}
+        {
+          "model": "Claude Fable 5.2",
+          "provider": "Anthropic",
+          "why": "Within two points on agentic coding and better at long multi-step tool use, but notably more expensive."
+        },
+        {
+          "model": "openai/gpt-oss-120b",
+          "provider": "Groq",
+          "why": "Free tier with no card, 128K context. Enough for small edits and explanations."
+        }
       ]
     },
     "long_document": {
@@ -21,11 +37,20 @@
       "pick": {
         "model": "Gemini 4 Neon",
         "provider": "Google",
-        "why": "Unified 1M-token context and first on long context, grounded RAG and document summarisation in the December 2026 rankings."
+        "why": "Unified 1M-token context and first on long context, grounded RAG and document summarisation in the December 2026 rankings.",
+        "why_ar": "بياخد مليون توكن مرة واحدة، والأول في الملفات الطويلة والتلخيص في ترتيب ديسمبر ٢٠٢٦."
       },
       "alternates": [
-        {"model": "Gemini 3.8 Flash", "provider": "Google", "why": "First on massive context and available on the free tier, so a long read costs nothing while you are testing."},
-        {"model": "Claude Fable 5.2", "provider": "Anthropic", "why": "First on document parsing, if the pages are scanned or messy."}
+        {
+          "model": "Gemini 3.8 Flash",
+          "provider": "Google",
+          "why": "First on massive context and available on the free tier, so a long read costs nothing while you are testing."
+        },
+        {
+          "model": "Claude Fable 5.2",
+          "provider": "Anthropic",
+          "why": "First on document parsing, if the pages are scanned or messy."
+        }
       ]
     },
     "quick_chat": {
@@ -33,11 +58,20 @@
       "pick": {
         "model": "Gemini 3.8 Flash",
         "provider": "Google",
-        "why": "Free tier, fast, and strong enough for short work. There is no reason to pay for a one-paragraph answer."
+        "why": "Free tier, fast, and strong enough for short work. There is no reason to pay for a one-paragraph answer.",
+        "why_ar": "مجاني وسريع وكفاية للشغل القصير، ومفيش سبب تدفع في مقابل إجابة فقرة."
       },
       "alternates": [
-        {"model": "GLM 5.3 Flash", "provider": "Z.ai or OpenRouter", "why": "First on fast summaries and JSON output, and the best-value model in the rankings."},
-        {"model": "qwen/qwen3.8-27b", "provider": "Groq", "why": "Free tier, 128K context, 200k tokens a day."}
+        {
+          "model": "GLM 5.3 Flash",
+          "provider": "Z.ai or OpenRouter",
+          "why": "First on fast summaries and JSON output, and the best-value model in the rankings."
+        },
+        {
+          "model": "qwen/qwen3.8-27b",
+          "provider": "Groq",
+          "why": "Free tier, 128K context, 200k tokens a day."
+        }
       ]
     },
     "vision": {
@@ -45,11 +79,20 @@
       "pick": {
         "model": "Gemini 3.8 Flash",
         "provider": "Google",
-        "why": "First on vision and documents, and first on charts and diagrams, with a free tier."
+        "why": "First on vision and documents, and first on charts and diagrams, with a free tier.",
+        "why_ar": "الأول في الصور والمستندات والرسوم البيانية، وفيه باقة مجانية."
       },
       "alternates": [
-        {"model": "Claude Fable 5.2", "provider": "Anthropic", "why": "First on image understanding and OCR, if the image is a photo of text."},
-        {"model": "Gemini 4 Carbon", "provider": "Google", "why": "Paid only, but the strongest at reading a dense screenshot end to end."}
+        {
+          "model": "Claude Fable 5.2",
+          "provider": "Anthropic",
+          "why": "First on image understanding and OCR, if the image is a photo of text."
+        },
+        {
+          "model": "Gemini 4 Carbon",
+          "provider": "Google",
+          "why": "Paid only, but the strongest at reading a dense screenshot end to end."
+        }
       ]
     },
     "arabic_heavy": {
@@ -57,11 +100,20 @@
       "pick": {
         "model": "Gemini 3.8 Flash",
         "provider": "Google",
-        "why": "Free tier, 1M context and solid MSA and Egyptian handling. Arabic costs more tokens than English for the same meaning, so a free tier with a large context is the practical default."
+        "why": "Free tier, 1M context and solid MSA and Egyptian handling. Arabic costs more tokens than English for the same meaning, so a free tier with a large context is the practical default.",
+        "why_ar": "مجاني، وسياقه مليون توكن، وبيتعامل كويس مع الفصحى والمصري. العربي بيكلف توكنز أكتر من الإنجليزي، فباقة مجانية بسياق كبير هي الاختيار العملي."
       },
       "alternates": [
-        {"model": "GPT-6.3 Astra", "provider": "OpenAI", "why": "First on everyday and literary translation in the December 2026 rankings, when the Arabic has to come out as polished English."},
-        {"model": "Gemini 4 Carbon", "provider": "Google", "why": "First on writing, if the Arabic output is what people will read."}
+        {
+          "model": "GPT-6.3 Astra",
+          "provider": "OpenAI",
+          "why": "First on everyday and literary translation in the December 2026 rankings, when the Arabic has to come out as polished English."
+        },
+        {
+          "model": "Gemini 4 Carbon",
+          "provider": "Google",
+          "why": "First on writing, if the Arabic output is what people will read."
+        }
       ]
     },
     "cheap_bulk": {
@@ -69,11 +121,20 @@
       "pick": {
         "model": "GLM 5.3 Flash",
         "provider": "Z.ai or OpenRouter",
-        "why": "Best value in the rankings, first on JSON and schema output, open weights so it can also run locally."
+        "why": "Best value in the rankings, first on JSON and schema output, open weights so it can also run locally.",
+        "why_ar": "أحسن قيمة في الترتيب، والأول في JSON والمخططات، ومفتوح المصدر فيقدر يشتغل على جهازك."
       },
       "alternates": [
-        {"model": "Inkling 2 Mini", "provider": "Inkling", "why": "Cheapest capable model listed, for volume where the answer is short."},
-        {"model": "qwen/qwen3.8-27b", "provider": "Groq", "why": "Free tier, but the daily cap is 200k tokens, so only for small batches."}
+        {
+          "model": "Inkling 2 Mini",
+          "provider": "Inkling",
+          "why": "Cheapest capable model listed, for volume where the answer is short."
+        },
+        {
+          "model": "qwen/qwen3.8-27b",
+          "provider": "Groq",
+          "why": "Free tier, but the daily cap is 200k tokens, so only for small batches."
+        }
       ]
     }
   },
@@ -92,8 +153,22 @@
     "groq": "whisper-large-v3"
   },
   "sources": [
-    {"what": "task-by-task model rankings", "url": "https://modelmatchbook.com/best", "read": "2026-12-31", "note": "evidence through 18-30 December 2026"},
-    {"what": "Gemini prices and free tier", "url": "https://aistudio.google.com/docs/pricing", "read": "2026-12-31"},
-    {"what": "Groq free-tier model list", "url": "https://freeinference.dev/providers/groq/", "read": "2026-12-31", "note": "page updated 30 December 2026"}
+    {
+      "what": "task-by-task model rankings",
+      "url": "https://modelmatchbook.com/best",
+      "read": "2026-12-31",
+      "note": "evidence through 18-30 December 2026"
+    },
+    {
+      "what": "Gemini prices and free tier",
+      "url": "https://aistudio.google.com/docs/pricing",
+      "read": "2026-12-31"
+    },
+    {
+      "what": "Groq free-tier model list",
+      "url": "https://freeinference.dev/providers/groq/",
+      "read": "2026-12-31",
+      "note": "page updated 30 December 2026"
+    }
   ]
 }

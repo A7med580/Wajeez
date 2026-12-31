@@ -148,6 +148,10 @@ const VOCATIVE = new RegExp('^\\u064A\\u0627\\s+[\\w' + AR + ']+\\s*[\\u060C,:;]
 const OPENER = /^(?:so|well|ok|okay|hmm|now|alright)\s*[,\s]\s*/i;
 const POLITE = new RegExp(bounded(alt(DATA.lists.polite)), 'i');
 const THANKS = new RegExp('[\\s\\u060C,]*' + bounded(alt(DATA.lists.thanks)) + '\\s*[.!?\\u061F]?\\s*$', 'i');
+// A connector between clauses carries no meaning, but deleting it glues the
+// clauses together. A comma keeps the seam.
+const CONNECTOR = /(?<=[\s\u060C])(?:\u064A\u0639\u0646\u064A|\u0648\u0628\u0639\u062F\u064A\u0646|\u0628\u0639\u062F\u064A\u0646|\u0648\u0643\u0645\u0627\u0646|\u0643\u0645\u0627\u0646|\u0628\u0639\u062F \u0643\u062F\u0647|\u0648\u0628\u0639\u062F \u0643\u062F\u0647|\u0628\u0639\u062F \u0630\u0644\u0643)\s+/g;
+
 const WISH = new RegExp('(?<!\\u0645\\u0634 )' + bounded(alt(DATA.lists.wish)), 'i');
 const WEAK = new RegExp(bounded(alt(DATA.lists.weak)) + '(?:\\s+\\u0648(?=[' + AR + ']))?', 'i');
 const FILLER = new RegExp(bounded(alt(DATA.lists.filler)), 'i');
@@ -169,6 +173,7 @@ export function contentWords(sentence) {
 }
 
 export function stripFiller(text) {
+  text = String(text || '').replace(CONNECTOR, '\u060C ');
   let removed = 0;
   const out = [];
   for (let sentence of splitSentences(text)) {
@@ -183,11 +188,15 @@ export function stripFiller(text) {
     }
     for (let pass = 0; pass < 2; pass += 1) {
       sentence = sentence.replace(TRAILING_VOCATIVE, '');
-      for (const pattern of [POLITE, THANKS, WISH, WEAK, FILLER]) {
+      const [wished, w] = subn(WISH, '\u060C ', sentence);
+      sentence = wished;
+      removed += w;
+      for (const pattern of [POLITE, THANKS, WEAK, FILLER]) {
         const [next, n] = subn(pattern, '', sentence);
         sentence = next;
         removed += n;
       }
+      sentence = sentence.replace(/\u060C(?:\s*\u060C)+/g, '\u060C');
     }
     sentence = sentence.replace(SPACES, ' ');
     sentence = stripChars(sentence);
@@ -485,6 +494,8 @@ export function analyze(text, compressedText = '') {
     task = taskClauses.join(ar ? '\u060C ' : ', ');
   }
   task = task.trim();
+  task = task.replace(/\s+\u0648(?=[\u064A\u062A\u0646])/g, '\u060C \u0648');
+  task = task.replace(/\u060C(?:\s*\u060C)+/g, '\u060C').replace(/\s+([\u060C.])/g, '$1').replace(/^[\s\u060C,;:.\-]+|[\s\u060C,;:.\-]+$/g, '');
   task = stripChars(task.replace(/(?:\s+(?:\u0648|and|\u062B\u0645))+\s*$/, ''));
 
   let kept = dedupe(constraints);
@@ -613,6 +624,7 @@ export function recommend({ taskType = '', language = '', category = '', hasImag
     model: entry.pick.model,
     provider: entry.pick.provider,
     why: entry.pick.why,
+    whyAr: entry.pick.why_ar || '',
     alternates: entry.alternates || [],
     tableVersion: DATA.models.table_version,
     checkedOn: DATA.models.checked_on,

@@ -11,6 +11,18 @@ __all__ = ["Analysis", "analyze"]
 
 _NUMBER_WORDS = {"واحدة": "1", "واحد": "1", "one": "1", "two": "2", "three": "3", "four": "4", "five": "5"}
 
+_OUTPUT_CUE = re.compile(
+    r"(?:\u0627\u0637\u0644\u0639|\u0637\u0644\u0639\u0644\u064a|\u0637\u0644\u0651\u0639|\u0631\u062c\u0651\u0639|\u064a\u062f\u064a\u0646\u064a|\u0639\u0627\u064a\u0632|\u0639\u0627\u0648\u0632|\u0645\u062d\u062a\u0627\u062c|\u0627\u0639\u0645\u0644|\u0627\u0639\u0645\u0644\u064a|\u0627\u0643\u062a\u0628|\u0627\u0646\u062a\u062c|\u062d\u0627\u0628\u0628|\u0623\u0631\u064a\u062f|\u0627\u0631\u064a\u062f|\u064a\u0637\u0644\u0639\u0644\u064a|"
+    r"generate|give me|produce|write|make|return|output|create)",
+    re.IGNORECASE,
+)
+
+_CONDITIONAL = re.compile(
+    r"(?<![\w\u0600-\u06FF])(?:\u0644\u0648|\u0625\u0630\u0627|\u0627\u0630\u0627|\u0625\u0646|\u0627\u0646|\u0644\u0645\u0627|\u0628\u062d\u064a\u062b|\u0641\u064a \u062d\u0627\u0644|if|when|unless|in case)"
+    r"(?![\w\u0600-\u06FF])",
+    re.IGNORECASE,
+)
+
 _RESIDUE = re.compile(r"(?<![\w\u0600-\u06FF])(?:بس|أوي|اوي|كده|كدا|يعني|خلاص|بصراحة|كفاية|عبارة عن)(?![\w\u0600-\u06FF])")
 _REASON_CLAUSE = re.compile(r"^(?:عشان|لأن|لان|بسبب|because|so that)\s")
 _CUT_CONNECTORS = (
@@ -129,9 +141,17 @@ def analyze(text: str, compressed_text: str = "") -> Analysis:
                 joined = "، ".join(found_stack) if ar else ", ".join(found_stack)
                 constraints.append(("التقنيات: " + joined) if ar else ("stack: " + joined))
 
+            # A format named inside a condition is a rule about the work, not
+            # the deliverable: "if an email is wrong, tell me" is not an email
+            # deliverable, while "give me a report" is one.
+            marks = [item.start() for item in _CONDITIONAL.finditer(clause)]
             for pattern, label in patterns.FORMATS:
-                if pattern.search(remainder):
-                    formats.append(label)
+                match = pattern.search(clause)
+                if not match:
+                    continue
+                if any(mark < match.start() for mark in marks):
+                    continue
+                formats.append(label)
 
             for _ in range(4):
                 found_one = False
@@ -155,8 +175,18 @@ def analyze(text: str, compressed_text: str = "") -> Analysis:
             if len(textutil.words(remainder)) >= 2 and not _REASON_CLAUSE.match(clause):
                 task_clauses.append(remainder)
 
-    task = ("\u060C " if ar else ", ").join(task_clauses).strip()
+    if len(task_clauses) > 1 and ar:
+        rest = [re.sub(r"^\u0648\s+", "", item).strip() for item in task_clauses[1:]]
+        task = "\u060C \u0648".join([task_clauses[0]] + rest)
+    else:
+        task = ("\u060C " if ar else ", ").join(task_clauses)
+    task = task.strip()
     task = re.sub(r"(?:\s+(?:و|and|ثم))+\s*$", "", task).strip(" \u060C,;:.-")
+    # a verb after "و" starts a new clause; a comma keeps them from running together
+    task = re.sub(r"\s+و(?=[يتن])", "\u060C و", task)
+    task = re.sub(r"\u060C(?:\s*\u060C)+", "\u060C", task)
+    task = re.sub(r"\s+([\u060C.])", r"\1", task)
+    task = task.strip(" \u060C,;:.-")
     analysis.task = task or source.strip()
     constraints = _dedupe(constraints)
     if any(any(char.isdigit() for char in item) for item in constraints):

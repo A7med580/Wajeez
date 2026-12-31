@@ -75,7 +75,8 @@ def render(analysis, shape: str = "mixed", level: str = "full", example: str = "
 
     role = role_for(analysis, shape)
     if role and level in ("full", "lean"):
-        lines.append(f"{labels['role']}: {role}.")
+        prefix = "\u0623\u0646\u062a " if arabic_labels else "You are "
+        lines.append(f"{labels['role']}: {prefix}{role}.")
 
     task = (analysis.task or "").strip().rstrip(".")
     if task:
@@ -101,8 +102,14 @@ def render(analysis, shape: str = "mixed", level: str = "full", example: str = "
 
 
 def render_adaptive(analysis, source_tokens: int, shape: str = "mixed",
-                    example: str = "", min_gain: float = 0.03) -> tuple:
-    """Return (prompt, level): the richest structure that still saves tokens."""
+                    example: str = "", min_gain: float = 0.05) -> tuple:
+    """Return (prompt, level): the richest structure that still saves real tokens.
+
+    A section is only added when the prompt still comes in at least ``min_gain``
+    smaller than the source. Relabelling a request and calling it a saving is
+    the failure this guards against, so the floor is a twentieth, not a rounding
+    error.
+    """
     floor = source_tokens * (1.0 - min_gain)
     for level in LEVELS:
         candidate = render(analysis, shape=shape, level=level, example=example)

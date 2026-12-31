@@ -35,6 +35,12 @@ _FILLER = re.compile(_bounded(_alt(patterns.FILLER)), re.IGNORECASE)
 _WISH = re.compile(r"(?<!\u0645\u0634 )" + _bounded(_alt(patterns.WISH)), re.IGNORECASE)
 _WEAK = re.compile(_bounded(_alt(patterns.WEAK)) + r"(?:\s+\u0648(?=[\u0600-\u06FF]))?", re.IGNORECASE)
 
+# A connector between two clauses carries no meaning, but deleting it glues
+# the clauses together. A comma keeps the seam.
+_CONNECTOR = re.compile(
+    r"(?<=[\s\u060C])(?:\u064A\u0639\u0646\u064A|\u0648\u0628\u0639\u062F\u064A\u0646|\u0628\u0639\u062F\u064A\u0646|\u0648\u0643\u0645\u0627\u0646|\u0643\u0645\u0627\u0646|\u0628\u0639\u062F \u0643\u062F\u0647|\u0648\u0628\u0639\u062F \u0643\u062F\u0647|\u0628\u0639\u062F \u0630\u0644\u0643)\s+"
+)
+
 _TRAILING_NOISE = re.compile(r"(?:\s+(?:أوي|اوي|خالص|كفاية))+\s*$")
 _TRAILING_CONJ = re.compile(r"(?:\s+(?:و|and|ثم))+\s*[.\u060C,]?\s*$")
 _CONTENT = re.compile(r"[^\W\d_]{3,}")
@@ -62,6 +68,8 @@ def content_words(sentence: str) -> list:
 
 
 def strip_filler(text: str) -> tuple:
+    """Drop filler. Connectors between clauses become a comma so the seam stays."""
+    text = _CONNECTOR.sub("\u060C ", text or "")
     """Remove greetings, politeness, thanks, wishes and pure filler."""
     removed = 0
     out = []
@@ -76,9 +84,14 @@ def strip_filler(text: str) -> tuple:
                 break
         for _ in range(2):
             sentence = _TRAILING_VOCATIVE.sub("", sentence)
-            for pattern in (_POLITE, _THANKS, _WISH, _WEAK, _FILLER):
+            # "أنا عايز" is a wish, and a wish is where one clause ends and the
+            # next begins, so it leaves a comma rather than nothing.
+            sentence, n = _WISH.subn("\u060C ", sentence)
+            removed += n
+            for pattern in (_POLITE, _THANKS, _WEAK, _FILLER):
                 sentence, n = pattern.subn("", sentence)
                 removed += n
+            sentence = re.sub(r"\u060C(?:\s*\u060C)+", "\u060C", sentence)
         sentence = re.sub(r"\s{2,}", " ", sentence)
         sentence = sentence.strip(" \u060C,;:-\u2013.")
         sentence = _TRAILING_NOISE.sub("", sentence)

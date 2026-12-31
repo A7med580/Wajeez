@@ -6,7 +6,7 @@
 <meta name="color-scheme" content="dark">
 <meta name="theme-color" content="#0B0D0C">
 <title>wajeez — قولها على راحتك، وابعتها باختصار</title>
-<meta name="description" content="wajeez بياخد كلامك المكسر بالعربي أو الإنجليزي، مكتوب أو بالصوت، ويرجّعه برومبت واحد نظيف مع عدد التوكنز قبل وبعد والموديل المناسب. بيشتغل على جهازك، بدون مفتاح وبدون سيرفر.">
+<meta name="description" content="wajeez بياخد كلامك المكسر بالعربي أو الإنجليزي، مكتوب أو بالصوت، ويرجّعه برومبت واحد نظيف مع عدد التوكنز قبل وبعد والموديل المناسب. من غير حساب ومن غير سيرفر.">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icons/icon-192.png" sizes="192x192">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
@@ -29,134 +29,147 @@
     <span class="brand-ar">وجيز</span>
   </a>
   <div class="top-actions">
-    <button id="install" class="pill pill-install" type="button" hidden data-i18n="install">ثبّتها</button>
     <button id="lang" class="pill" type="button" aria-label="Switch language">English</button>
   </div>
 </header>
 
-<main>
+<main class="page">
+
   <section class="hero" id="top">
     <p class="eyebrow" data-i18n="eyebrow">مجاني · بدون حساب · بدون سيرفر</p>
     <h1 class="hero-title">
       <span data-i18n="h1a">قولها على راحتك،</span>
       <span class="hero-title-2" data-i18n="h1b">وابعتها باختصار.</span>
     </h1>
-    <p class="hero-sub" data-i18n="heroSub">بالعربي المصري، بالفصحى، أو بإنجليزي على قدك. تكتب أو تتكلم، وتاخد برومبت واحد نظيف، مع عدد التوكنز قبل وبعد، والموديل اللي ينفع للمهمة.</p>
+    <p class="lede" data-i18n="heroSub">بالعربي المصري، بالفصحى، أو بإنجليزي على قدك. تكتب أو تتكلم، وتاخد برومبت واحد نظيف، مع عدد التوكنز قبل وبعد، والموديل اللي ينفع للمهمة.</p>
     <div class="hero-actions">
       <a class="btn primary" href="#app" data-i18n="cta">جرّبها دلوقتي</a>
+      <button id="install" class="btn ghost" type="button" hidden data-i18n="install">ثبّتها على جهازك</button>
       <span class="hero-note" data-i18n="heroNote">مفيش تسجيل. من غير مفتاح بيطلع عربي، وبمفتاح مجاني بيطلع إنجليزي.</span>
     </div>
   </section>
 
-  <section class="app" id="app">
-    <form id="form" class="card input" autocomplete="off">
-      <div class="input-head">
-        <label class="micro" for="text" data-i18n="label">اكتب طلبك</label>
-        <span id="rec-pill" class="rec" hidden>
-          <span class="wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
-          <span data-i18n="listening">بسمعك…</span>
-        </span>
-      </div>
-      <textarea id="text" dir="auto" rows="3" spellcheck="false"
-        data-i18n-ph="ph" placeholder="مثال: عايز أعمل صفحة لعيادة، تكون بسيطة وتشتغل على الموبايل..."></textarea>
-      <div id="review" class="review" hidden>
-        <p class="review-line"><b data-i18n="reviewTitle">ده اللي سمعته</b> <span data-i18n="reviewNote">عدّله فوق لو محتاج، أو سجّل تاني.</span></p>
-        <div class="review-actions">
-          <button id="again" class="btn ghost" type="button" data-i18n="again">سجّل تاني</button>
-          <button id="confirm" class="btn primary grow" type="button" data-i18n="confirm">تمام، اختصر</button>
+  <section class="work" id="app">
+    <div class="work-main">
+      <form id="form" class="tool" autocomplete="off">
+        <div class="input-head">
+          <label class="micro" for="text" data-i18n="label">اكتب طلبك</label>
+          <span id="rec-pill" class="rec" hidden>
+            <span class="wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
+            <span data-i18n="listening">بسمعك…</span>
+          </span>
         </div>
-      </div>
-      <div class="input-actions">
-        <button id="go" class="btn primary grow" type="submit" data-i18n="go">اختصر</button>
-        <button id="mic" class="btn square" type="button" hidden aria-label="Voice input">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4a2.6 2.6 0 0 1 2.6 2.6v4.8a2.6 2.6 0 0 1-5.2 0V6.6A2.6 2.6 0 0 1 12 4Z" fill="currentColor"/><path d="M6.5 11.2a5.5 5.5 0 0 0 11 0M12 16.7V20M9 20h6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
-        </button>
-      </div>
-      <p id="hint" class="hint" data-i18n="hint">أو اكتب عادي</p>
+        <textarea id="text" dir="auto" rows="3" spellcheck="false"
+          data-i18n-ph="ph" placeholder="مثال: عايز أعمل صفحة لعيادة، تكون بسيطة وتشتغل على الموبايل..."></textarea>
 
-    </form>
-
-    <section id="result" class="card result" hidden aria-live="polite">
-      <div class="result-head">
-        <h2 class="result-title" data-i18n="resultTitle">البرومبت الجاهز</h2>
-        <span class="chip"><b id="saved">0%</b> <span data-i18n="savedLabel">وفّرت</span></span>
-      </div>
-      <div id="fields" class="fields"></div>
-
-      <div class="stats">
-        <div class="tile">
-          <span class="micro" data-i18n="before">قبل</span>
-          <b id="before">0</b>
-          <span class="unit" data-i18n="tokens">توكن</span>
+        <div id="review" class="review" hidden>
+          <p class="review-line"><b data-i18n="reviewTitle">ده اللي سمعته</b> <span data-i18n="reviewNote">عدّله فوق لو محتاج، أو سجّل تاني.</span></p>
+          <div class="review-actions">
+            <button id="again" class="btn ghost" type="button" data-i18n="again">سجّل تاني</button>
+            <button id="confirm" class="btn primary grow" type="button" data-i18n="confirm">تمام، اختصر</button>
+          </div>
         </div>
-        <div class="tile">
-          <span class="micro" data-i18n="after">بعد</span>
-          <b id="after">0</b>
-          <span class="unit" data-i18n="tokens">توكن</span>
+
+        <div class="input-actions">
+          <button id="go" class="btn primary grow" type="submit" data-i18n="go">اختصر</button>
+          <button id="mic" class="btn square" type="button" hidden aria-label="Voice input">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4a2.6 2.6 0 0 1 2.6 2.6v4.8a2.6 2.6 0 0 1-5.2 0V6.6A2.6 2.6 0 0 1 12 4Z" fill="currentColor"/><path d="M6.5 11.2a5.5 5.5 0 0 0 11 0M12 16.7V20M9 20h6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+          </button>
         </div>
-      </div>
+        <p id="hint" class="hint" data-i18n="hint">أو اكتب عادي</p>
+      </form>
 
-      <div class="model-card">
-        <span class="micro" data-i18n="modelLabel">الموديل المناسب</span>
-        <p class="model-name"><b id="model"></b> <span id="provider"></span></p>
-        <p class="why" id="why" dir="auto"></p>
-      </div>
-
-      <p class="writer" id="writer" dir="auto"></p>
-
-      <div class="result-actions">
-        <button id="copy" class="btn primary grow" type="button" data-i18n="copy">انسخ</button>
-        <button id="reset" class="btn ghost" type="button" data-i18n="reset">من الأول</button>
-      </div>
-      <p class="matters" data-i18n="matters">التوفير الأكبر مش في عدد التوكنز: البرومبت الغامض بيجيب إجابة غلط وإعادة، والمنظم مبيجيبش. الرقم اللي فوق مقاس، ومش مخترع.</p>
-
-      <div id="keyrow" class="keyrow" hidden>
-        <p class="key-line" data-i18n="keyLine">عايزها تطلع إنجليزي؟ حط مفتاح Groq المجاني مرة واحدة، وبيتخزن على جهازك بس.</p>
-        <div class="key-actions">
-          <input id="key" class="key-input" type="password" dir="ltr" placeholder="gsk_..." autocomplete="off" spellcheck="false">
-          <button id="savekey" class="btn ghost" type="button" data-i18n="keySave">احفظ</button>
+      <section id="result" class="result" hidden aria-live="polite">
+        <div class="result-head">
+          <h2 class="result-title" data-i18n="resultTitle">البرومبت الجاهز</h2>
+          <span class="chip"><b id="saved">0%</b> <span data-i18n="savedLabel">وفّرت</span></span>
         </div>
+        <div id="fields" class="fields"></div>
+
+        <div class="stats">
+          <div class="tile">
+            <span class="micro" data-i18n="before">قبل</span>
+            <b id="before">0</b>
+            <span class="unit" data-i18n="tokens">توكن</span>
+          </div>
+          <div class="tile">
+            <span class="micro" data-i18n="after">بعد</span>
+            <b id="after">0</b>
+            <span class="unit" data-i18n="tokens">توكن</span>
+          </div>
+        </div>
+
+        <div class="model-card">
+          <span class="micro" data-i18n="modelLabel">الموديل المناسب</span>
+          <p class="model-name"><b id="model"></b> <span id="provider"></span></p>
+          <p class="why" id="why" dir="auto"></p>
+        </div>
+
+        <p class="writer" id="writer" dir="auto"></p>
+
+        <div class="result-actions">
+          <button id="copy" class="btn primary grow" type="button" data-i18n="copy">انسخ</button>
+          <button id="reset" class="btn ghost" type="button" data-i18n="reset">من الأول</button>
+        </div>
+        <p class="matters" data-i18n="matters">التوفير الحقيقي مش في عدد التوكنز: البرومبت الغامض بيرجع بإجابة غلط فتطلب تاني، والمنظم بيوصل من أول مرة. والرقم اللي فوق مقاس، مش مخترع.</p>
+
+        <div id="keyrow" class="keyrow" hidden>
+          <p class="key-line" data-i18n="keyLine">عايزها تطلع إنجليزي؟ حط مفتاح Groq المجاني مرة واحدة، وبيتخزن على جهازك بس.</p>
+          <div class="key-actions">
+            <input id="key" class="key-input" type="password" dir="ltr" placeholder="gsk_..." autocomplete="off" spellcheck="false">
+            <button id="savekey" class="btn ghost" type="button" data-i18n="keySave">احفظ</button>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <aside class="work-side">
+      <h2 class="section-title" data-i18n="howTitle">بتشتغل إزاي</h2>
+      <ol class="index">
+        <li class="step">
+          <span class="step-n">01</span>
+          <div>
+            <h3 data-i18n="how1t">اكتب أو اتكلم</h3>
+            <p data-i18n="how1d">بالعربي أو الإنجليزي، وبالطريقة اللي بتحبها. مفيش قواعد.</p>
+          </div>
+        </li>
+        <li class="step">
+          <span class="step-n">02</span>
+          <div>
+            <h3 data-i18n="how2t">راجع قبل ما يتقفل</h3>
+            <p data-i18n="how2d">النص اللي اتسمع بيظهرلك، تعدله أو تسجله تاني، وما بيتقفلش غير لما توافق.</p>
+          </div>
+        </li>
+        <li class="step">
+          <span class="step-n">03</span>
+          <div>
+            <h3 data-i18n="how3t">تاخد برومبت</h3>
+            <p data-i18n="how3d">برومبت واحد منظم، وعدد التوكنز قبل وبعد، والموديل المناسب مع سبب اختياره.</p>
+          </div>
+        </li>
+      </ol>
+
+      <div class="proof">
+        <p class="micro" data-i18n="proofLabel">من تجربة حقيقية</p>
+        <p class="proof-line">
+          <span class="mono">163</span>
+          <span class="proof-arrow" aria-hidden="true">←</span>
+          <span class="mono proof-after">130</span>
+          <span class="proof-note" data-i18n="proofNote">نفس الطلب: اتشال منه ١٧ حشوة، والقيود والمخرجات اتفصلوا في سطور لوحدهم.</span>
+        </p>
       </div>
-    </section>
+    </aside>
   </section>
 
-  <section class="how">
-    <h2 class="section-title" data-i18n="howTitle">بتشتغل إزاي</h2>
-    <ol class="steps">
-      <li class="step">
-        <span class="step-n">1</span>
-        <h3 data-i18n="how1t">اكتب أو اتكلم</h3>
-        <p data-i18n="how1d">بالعربي أو الإنجليزي، وبالطريقة اللي بتحبها. مفيش قواعد.</p>
-      </li>
-      <li class="step">
-        <span class="step-n">2</span>
-        <h3 data-i18n="how2t">بنشيل الحشو</h3>
-        <p data-i18n="how2d">التحيات والتكرار والكلام الزيادة بيتشالوا، والمصطلح الإنجليزي الصح بيتحط مكان المصري.</p>
-      </li>
-      <li class="step">
-        <span class="step-n">3</span>
-        <h3 data-i18n="how3t">تاخد برومبت</h3>
-        <p data-i18n="how3d">برومبت واحد منظم، وعدد التوكنز قبل وبعد، والموديل المناسب مع سبب اختياره.</p>
-      </li>
-    </ol>
-  </section>
-
-  <section class="proof">
-    <p class="micro" data-i18n="proofLabel">من تجربة حقيقية</p>
-    <p class="proof-line">
-      <span class="mono">164</span>
-      <span class="proof-arrow" aria-hidden="true">←</span>
-      <span class="mono proof-after">143</span>
-      <span class="proof-note" data-i18n="proofNote">توكن، بعد ما اتشال ١٧ حشو و٥ مصطلحات اتظبطت</span>
-    </p>
-  </section>
-
-  <section class="qa">
+  <section class="faq">
     <h2 class="section-title" data-i18n="qaTitle">أسئلة سريعة</h2>
-    <details><summary data-i18n="q1">مجاني؟</summary><p data-i18n="a1">أيوه، ومفيش نسخة مدفوعة ولا اشتراك.</p></details>
-    <details><summary data-i18n="q2">محتاج مفتاح أو حساب؟</summary><p data-i18n="a2">لأ. مفيش API ولا تسجيل ولا سيرفر.</p></details>
-    <details><summary data-i18n="q3">كلامي بيروح فين؟</summary><p data-i18n="a3">مكانش. كل الحساب بيحصل جوه المتصفح، ومفيش أي طلب بيتطلع بره.</p></details>
+    <div class="qa">
+      <details><summary data-i18n="q1">مجاني؟</summary><p data-i18n="a1">أيوه، ومفيش نسخة مدفوعة ولا اشتراك.</p></details>
+      <details><summary data-i18n="q2">محتاج مفتاح أو حساب؟</summary><p data-i18n="a2">مش لازم. التطبيق شغال من غير مفتاح. لو عايز البرومبت يطلع إنجليزي، بتحط مفتاح Groq المجاني مرة واحدة وبيتخزن على جهازك.</p></details>
+      <details><summary data-i18n="q3">كلامي بيروح فين؟</summary><p data-i18n="a3">من غير مفتاح، مفيش أي طلب بيطلع من جهازك. لو حطيت مفتاح، كلامك بيروح لـ Groq عشان يكتب البرومبت، وبس.</p></details>
+    </div>
   </section>
+
 </main>
 
 <footer class="bottom">
