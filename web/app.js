@@ -3,12 +3,12 @@ import { compile, estimateTokens } from './wajeez.js';
 const STRINGS = {
   ar: {
     install: 'ثبّتها',
-    eyebrow: 'مجاني · بدون مفتاح · بدون سيرفر',
+    eyebrow: 'مجاني · بدون حساب · بدون سيرفر',
     h1a: 'قولها على راحتك،',
     h1b: 'وابعتها باختصار.',
     heroSub: 'بالعربي المصري، بالفصحى، أو بإنجليزي على قدك. تكتب أو تتكلم، وتاخد برومبت واحد نظيف، مع عدد التوكنز قبل وبعد، والموديل اللي ينفع للمهمة.',
     cta: 'جرّبها دلوقتي',
-    heroNote: 'مفيش تسجيل ومفيش مفتاح. كل حاجة بتحصل على جهازك.',
+    heroNote: 'مفيش تسجيل. من غير مفتاح بيطلع عربي، وبمفتاح مجاني بيطلع إنجليزي.',
     label: 'اكتب طلبك',
     ph: 'مثال: عايز أعمل صفحة لعيادة، تكون بسيطة وتشتغل على الموبايل...',
     go: 'اختصر',
@@ -38,7 +38,7 @@ const STRINGS = {
     q1: 'مجاني؟', a1: 'أيوه، ومفيش نسخة مدفوعة ولا اشتراك.',
     q2: 'محتاج مفتاح أو حساب؟', a2: 'مش لازم. التطبيق شغال من غير مفتاح. لو عايز البرومبت يطلع إنجليزي، بتحط مفتاح Groq المجاني مرة واحدة وبيتخزن على جهازك.',
     q3: 'كلامي بيروح فين؟', a3: 'من غير مفتاح، مفيش أي طلب بيطلع من جهازك. لو حطيت مفتاح، كلامك بيروح لـ Groq عشان يكتب البرومبت، وبس.',
-    footer: 'أوفلاين · بدون مفتاح · بدون سيرفر',
+    footer: 'أوفلاين · بدون حساب · بدون سيرفر',
     noSpeech: 'المتصفح ده مش بيدعم الصوت، اكتب عادي.',
     perm: 'محتاج إذن الميكروفون',
     empty: 'اكتب حاجة الأول',
@@ -48,7 +48,7 @@ const STRINGS = {
     again: 'سجّل تاني',
     confirm: 'تمام، اختصر',
     working: 'بيكتبها بالإنجليزي…',
-    writerLocal: 'مكتوب بمحرك التطبيق، بالعربي، من غير مفتاح.',
+    writerLocal: 'دي النسخة من غير مفتاح، وبالتالي عربي. حط مفتاح تحت وهيطلع إنجليزي.',
     writerModel: 'مكتوب بالإنجليزي · ',
     keySave: 'احفظ',
     keyBad: 'المفتاح مش مقبول، اتأكد منه',
@@ -57,12 +57,12 @@ const STRINGS = {
   },
   en: {
     install: 'Install',
-    eyebrow: 'Free · no key · no server',
+    eyebrow: 'Free · no account · no server',
     h1a: 'Say it messy,',
     h1b: 'send it lean.',
     heroSub: 'Egyptian Arabic, Modern Standard, or English you never cleaned up. Type or speak, and get one clean prompt with the token count before and after, and the model that fits the task.',
     cta: 'Try it now',
-    heroNote: 'No sign-up, no key. Everything happens on your device.',
+    heroNote: 'No sign-up. With no key the prompt comes out Arabic; a free key makes it English.',
     label: 'Write your request',
     ph: 'e.g. I need a page for a clinic, simple, and it has to work on mobile...',
     go: 'Condense',
@@ -92,7 +92,7 @@ const STRINGS = {
     q1: 'Is it free?', a1: 'Yes, and there is no paid tier or subscription.',
     q2: 'Do I need a key or an account?', a2: 'Not to use it. The app runs with no key. If you want the prompt written in English, you add a free Groq key once and it stays on your device.',
     q3: 'Where does my text go?', a3: 'With no key, nothing leaves your device. With a key, your words go to Groq so it can write the prompt, and nowhere else.',
-    footer: 'offline · no key · no server',
+    footer: 'offline · no account · no server',
     noSpeech: 'This browser has no speech support. Typing works fine.',
     perm: 'Microphone permission is needed',
     empty: 'Type something first',
@@ -102,7 +102,7 @@ const STRINGS = {
     again: 'Record again',
     confirm: 'Good, condense',
     working: 'Writing it in English…',
-    writerLocal: 'Written by the app engine, in Arabic, with no key.',
+    writerLocal: 'This is the no-key version, so it is in Arabic. Add a key below and it comes out in English.',
     writerModel: 'Written in English · ',
     keySave: 'Save',
     keyBad: 'That key was refused, check it',
@@ -315,11 +315,11 @@ async function run(fromConfirm) {
     el.text.focus();
     return;
   }
-  el.review.hidden = true;
+  showReview(false);
 
   let local;
   try {
-    local = compile(value);
+    local = compile(value, { shape: 'ar' });
   } catch (error) {
     el.hint.textContent = t('failed');
     console.error(error);
@@ -375,8 +375,14 @@ el.text.addEventListener('input', () => {
   grow();
 });
 
+function showReview(on) {
+  el.review.hidden = !on;
+  const actions = el.form.querySelector('.input-actions');
+  if (actions) actions.hidden = on;
+}
+
 el.again.addEventListener('click', () => {
-  el.review.hidden = true;
+  showReview(false);
   el.text.value = '';
   localStorage.setItem('wajeez.draft', '');
   grow();
@@ -479,7 +485,7 @@ if (SpeechRecognition) {
   recognition.addEventListener('end', () => {
     setListening(false);
     if (!el.hint.textContent) el.hint.textContent = t('hint');
-    if (el.text.value.trim()) el.review.hidden = false;
+    if (el.text.value.trim()) showReview(true);
   });
 
   recognition.addEventListener('error', (event) => {
@@ -565,9 +571,9 @@ applyLanguage();
 if (params.has('demo')) {
   el.text.value = SAMPLE[lang];
   grow();
-  try { paint(compile(el.text.value), { scroll: false }); } catch (error) { console.error(error); }
+  try { paint(compile(el.text.value, { shape: 'ar' }), { scroll: false }); } catch (error) { console.error(error); }
 } else if (params.get('q')) {
   el.text.value = params.get('q');
   grow();
-  try { paint(compile(el.text.value), { scroll: false }); } catch (error) { console.error(error); }
+  try { paint(compile(el.text.value, { shape: 'ar' }), { scroll: false }); } catch (error) { console.error(error); }
 }

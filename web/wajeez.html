@@ -640,7 +640,7 @@ textarea::placeholder { color: #5f6b64; }
 
 <main>
   <section class="hero" id="top">
-    <p class="eyebrow" data-i18n="eyebrow">مجاني · بدون مفتاح · بدون سيرفر</p>
+    <p class="eyebrow" data-i18n="eyebrow">مجاني · بدون حساب · بدون سيرفر</p>
     <h1 class="hero-title">
       <span data-i18n="h1a">قولها على راحتك،</span>
       <span class="hero-title-2" data-i18n="h1b">وابعتها باختصار.</span>
@@ -648,7 +648,7 @@ textarea::placeholder { color: #5f6b64; }
     <p class="hero-sub" data-i18n="heroSub">بالعربي المصري، بالفصحى، أو بإنجليزي على قدك. تكتب أو تتكلم، وتاخد برومبت واحد نظيف، مع عدد التوكنز قبل وبعد، والموديل اللي ينفع للمهمة.</p>
     <div class="hero-actions">
       <a class="btn primary" href="#app" data-i18n="cta">جرّبها دلوقتي</a>
-      <span class="hero-note" data-i18n="heroNote">مفيش تسجيل ومفيش مفتاح. كل حاجة بتحصل على جهازك.</span>
+      <span class="hero-note" data-i18n="heroNote">مفيش تسجيل. من غير مفتاح بيطلع عربي، وبمفتاح مجاني بيطلع إنجليزي.</span>
     </div>
   </section>
 
@@ -663,6 +663,13 @@ textarea::placeholder { color: #5f6b64; }
       </div>
       <textarea id="text" dir="auto" rows="3" spellcheck="false"
         data-i18n-ph="ph" placeholder="مثال: عايز أعمل صفحة لعيادة، تكون بسيطة وتشتغل على الموبايل..."></textarea>
+      <div id="review" class="review" hidden>
+        <p class="review-line"><b data-i18n="reviewTitle">ده اللي سمعته</b> <span data-i18n="reviewNote">عدّله فوق لو محتاج، أو سجّل تاني.</span></p>
+        <div class="review-actions">
+          <button id="again" class="btn ghost" type="button" data-i18n="again">سجّل تاني</button>
+          <button id="confirm" class="btn primary grow" type="button" data-i18n="confirm">تمام، اختصر</button>
+        </div>
+      </div>
       <div class="input-actions">
         <button id="go" class="btn primary grow" type="submit" data-i18n="go">اختصر</button>
         <button id="mic" class="btn square" type="button" hidden aria-label="Voice input">
@@ -671,13 +678,6 @@ textarea::placeholder { color: #5f6b64; }
       </div>
       <p id="hint" class="hint" data-i18n="hint">أو اكتب عادي</p>
 
-      <div id="review" class="review" hidden>
-        <p class="review-line"><b data-i18n="reviewTitle">ده اللي سمعته</b> <span data-i18n="reviewNote">عدّله فوق لو محتاج، أو سجّل تاني.</span></p>
-        <div class="review-actions">
-          <button id="again" class="btn ghost" type="button" data-i18n="again">سجّل تاني</button>
-          <button id="confirm" class="btn primary grow" type="button" data-i18n="confirm">تمام، اختصر</button>
-        </div>
-      </div>
     </form>
 
     <section id="result" class="card result" hidden aria-live="polite">
@@ -769,7 +769,7 @@ textarea::placeholder { color: #5f6b64; }
     <path d="M6.2 9.4q1.6-2.1 3.2 0t3.2 0 3.2 0 1.9 0" fill="none" stroke="var(--ink)" stroke-width="1.9" stroke-linecap="round"/>
     <path d="M7.6 15.1h8.8" fill="none" stroke="var(--ink)" stroke-width="2.3" stroke-linecap="round"/>
   </svg>
-  <span data-i18n="footer">أوفلاين · بدون مفتاح · بدون سيرفر</span>
+  <span data-i18n="footer">أوفلاين · بدون حساب · بدون سيرفر</span>
 </footer>
 
 <script>
@@ -2250,6 +2250,7 @@ const LANG_OUT = DATA.regex.langOut.map(([source, lang]) => [new RegExp(source, 
 const TONE = DATA.regex.tone.map(([source, value]) => [new RegExp(source, 'i'), value]);
 const AUDIENCE = DATA.regex.audience.map(([source, value]) => [new RegExp(source, 'i'), value]);
 const FORMATS = DATA.regex.formats.map(([source, label]) => [new RegExp(source, 'i'), label]);
+const CONDITIONAL = /(?<![\w\u0600-\u06FF])(?:\u0644\u0648|\u0625\u0630\u0627|\u0627\u0630\u0627|\u0625\u0646|\u0627\u0646|\u0644\u0645\u0627|\u0628\u062d\u064a\u062b|\u0641\u064a \u062d\u0627\u0644|if|when|unless|in case)(?![\w\u0600-\u06FF])/gi;
 const ENTITIES = DATA.regex.entities.map((source) => new RegExp(source, 'g'));
 
 const wordPatterns = new Map();
@@ -2369,8 +2370,18 @@ function analyze(text, compressedText = '') {
         constraints.push(ar ? '\u0627\u0644\u062A\u0642\u0646\u064A\u0627\u062A: ' + joined : 'stack: ' + joined);
       }
 
+      const marks = [];
+      CONDITIONAL.lastIndex = 0;
+      for (let found = CONDITIONAL.exec(clause); found; found = CONDITIONAL.exec(clause)) {
+        marks.push(found.index);
+        if (found.index === CONDITIONAL.lastIndex) CONDITIONAL.lastIndex += 1;
+      }
       for (const [pattern, label] of FORMATS) {
-        if (pattern.test(remainder)) formats.push(label);
+        const found = clause.match(pattern);
+        if (!found) continue;
+        const at = clause.indexOf(found[0]);
+        if (marks.some((mark) => mark < at)) continue;
+        formats.push(label);
       }
 
       for (let round = 0; round < 4; round += 1) {
@@ -2394,7 +2405,14 @@ function analyze(text, compressedText = '') {
     }
   }
 
-  let task = taskClauses.join(ar ? '\u060C ' : ', ').trim();
+  let task;
+  if (taskClauses.length > 1 && ar) {
+    const rest = taskClauses.slice(1).map((item) => item.replace(/^\u0648\s+/, '').trim());
+    task = [taskClauses[0], ...rest].join('\u060C \u0648');
+  } else {
+    task = taskClauses.join(ar ? '\u060C ' : ', ');
+  }
+  task = task.trim();
   task = stripChars(task.replace(/(?:\s+(?:\u0648|and|\u062B\u0645))+\s*$/, ''));
 
   let kept = dedupe(constraints);
@@ -2461,7 +2479,10 @@ function render(analysis, shape = 'mixed', level = 'full') {
   const lines = [];
 
   const role = roleFor(analysis, safeShape);
-  if (role && (level === 'full' || level === 'lean')) lines.push(`${labels.role}: ${role}.`);
+  if (role && (level === 'full' || level === 'lean')) {
+    const prefix = arabicLabels ? '\u0623\u0646\u062A ' : 'You are ';
+    lines.push(`${labels.role}: ${prefix}${role}.`);
+  }
 
   const task = (analysis.task || '').trim().replace(/\.+$/, '');
   if (task) lines.push(`${labels.task}: ${task}.`);
@@ -2485,7 +2506,7 @@ function render(analysis, shape = 'mixed', level = 'full') {
   return lines.join('\n').trim();
 }
 
-function renderAdaptive(analysis, sourceTokens, shape = 'mixed', minGain = 0.03) {
+function renderAdaptive(analysis, sourceTokens, shape = 'mixed', minGain = 0.05) {
   const floor = sourceTokens * (1 - minGain);
   for (const level of LEVELS) {
     const candidate = render(analysis, shape, level);
@@ -2572,12 +2593,12 @@ function compile(text, { shape = 'mixed', useGlossary = true } = {}) {
 const STRINGS = {
   ar: {
     install: 'ثبّتها',
-    eyebrow: 'مجاني · بدون مفتاح · بدون سيرفر',
+    eyebrow: 'مجاني · بدون حساب · بدون سيرفر',
     h1a: 'قولها على راحتك،',
     h1b: 'وابعتها باختصار.',
     heroSub: 'بالعربي المصري، بالفصحى، أو بإنجليزي على قدك. تكتب أو تتكلم، وتاخد برومبت واحد نظيف، مع عدد التوكنز قبل وبعد، والموديل اللي ينفع للمهمة.',
     cta: 'جرّبها دلوقتي',
-    heroNote: 'مفيش تسجيل ومفيش مفتاح. كل حاجة بتحصل على جهازك.',
+    heroNote: 'مفيش تسجيل. من غير مفتاح بيطلع عربي، وبمفتاح مجاني بيطلع إنجليزي.',
     label: 'اكتب طلبك',
     ph: 'مثال: عايز أعمل صفحة لعيادة، تكون بسيطة وتشتغل على الموبايل...',
     go: 'اختصر',
@@ -2607,7 +2628,7 @@ const STRINGS = {
     q1: 'مجاني؟', a1: 'أيوه، ومفيش نسخة مدفوعة ولا اشتراك.',
     q2: 'محتاج مفتاح أو حساب؟', a2: 'مش لازم. التطبيق شغال من غير مفتاح. لو عايز البرومبت يطلع إنجليزي، بتحط مفتاح Groq المجاني مرة واحدة وبيتخزن على جهازك.',
     q3: 'كلامي بيروح فين؟', a3: 'من غير مفتاح، مفيش أي طلب بيطلع من جهازك. لو حطيت مفتاح، كلامك بيروح لـ Groq عشان يكتب البرومبت، وبس.',
-    footer: 'أوفلاين · بدون مفتاح · بدون سيرفر',
+    footer: 'أوفلاين · بدون حساب · بدون سيرفر',
     noSpeech: 'المتصفح ده مش بيدعم الصوت، اكتب عادي.',
     perm: 'محتاج إذن الميكروفون',
     empty: 'اكتب حاجة الأول',
@@ -2617,7 +2638,7 @@ const STRINGS = {
     again: 'سجّل تاني',
     confirm: 'تمام، اختصر',
     working: 'بيكتبها بالإنجليزي…',
-    writerLocal: 'مكتوب بمحرك التطبيق، بالعربي، من غير مفتاح.',
+    writerLocal: 'دي النسخة من غير مفتاح، وبالتالي عربي. حط مفتاح تحت وهيطلع إنجليزي.',
     writerModel: 'مكتوب بالإنجليزي · ',
     keySave: 'احفظ',
     keyBad: 'المفتاح مش مقبول، اتأكد منه',
@@ -2626,12 +2647,12 @@ const STRINGS = {
   },
   en: {
     install: 'Install',
-    eyebrow: 'Free · no key · no server',
+    eyebrow: 'Free · no account · no server',
     h1a: 'Say it messy,',
     h1b: 'send it lean.',
     heroSub: 'Egyptian Arabic, Modern Standard, or English you never cleaned up. Type or speak, and get one clean prompt with the token count before and after, and the model that fits the task.',
     cta: 'Try it now',
-    heroNote: 'No sign-up, no key. Everything happens on your device.',
+    heroNote: 'No sign-up. With no key the prompt comes out Arabic; a free key makes it English.',
     label: 'Write your request',
     ph: 'e.g. I need a page for a clinic, simple, and it has to work on mobile...',
     go: 'Condense',
@@ -2661,7 +2682,7 @@ const STRINGS = {
     q1: 'Is it free?', a1: 'Yes, and there is no paid tier or subscription.',
     q2: 'Do I need a key or an account?', a2: 'Not to use it. The app runs with no key. If you want the prompt written in English, you add a free Groq key once and it stays on your device.',
     q3: 'Where does my text go?', a3: 'With no key, nothing leaves your device. With a key, your words go to Groq so it can write the prompt, and nowhere else.',
-    footer: 'offline · no key · no server',
+    footer: 'offline · no account · no server',
     noSpeech: 'This browser has no speech support. Typing works fine.',
     perm: 'Microphone permission is needed',
     empty: 'Type something first',
@@ -2671,7 +2692,7 @@ const STRINGS = {
     again: 'Record again',
     confirm: 'Good, condense',
     working: 'Writing it in English…',
-    writerLocal: 'Written by the app engine, in Arabic, with no key.',
+    writerLocal: 'This is the no-key version, so it is in Arabic. Add a key below and it comes out in English.',
     writerModel: 'Written in English · ',
     keySave: 'Save',
     keyBad: 'That key was refused, check it',
@@ -2884,11 +2905,11 @@ async function run(fromConfirm) {
     el.text.focus();
     return;
   }
-  el.review.hidden = true;
+  showReview(false);
 
   let local;
   try {
-    local = compile(value);
+    local = compile(value, { shape: 'ar' });
   } catch (error) {
     el.hint.textContent = t('failed');
     console.error(error);
@@ -2944,8 +2965,14 @@ el.text.addEventListener('input', () => {
   grow();
 });
 
+function showReview(on) {
+  el.review.hidden = !on;
+  const actions = el.form.querySelector('.input-actions');
+  if (actions) actions.hidden = on;
+}
+
 el.again.addEventListener('click', () => {
-  el.review.hidden = true;
+  showReview(false);
   el.text.value = '';
   localStorage.setItem('wajeez.draft', '');
   grow();
@@ -3048,7 +3075,7 @@ if (SpeechRecognition) {
   recognition.addEventListener('end', () => {
     setListening(false);
     if (!el.hint.textContent) el.hint.textContent = t('hint');
-    if (el.text.value.trim()) el.review.hidden = false;
+    if (el.text.value.trim()) showReview(true);
   });
 
   recognition.addEventListener('error', (event) => {
@@ -3134,11 +3161,11 @@ applyLanguage();
 if (params.has('demo')) {
   el.text.value = SAMPLE[lang];
   grow();
-  try { paint(compile(el.text.value), { scroll: false }); } catch (error) { console.error(error); }
+  try { paint(compile(el.text.value, { shape: 'ar' }), { scroll: false }); } catch (error) { console.error(error); }
 } else if (params.get('q')) {
   el.text.value = params.get('q');
   grow();
-  try { paint(compile(el.text.value), { scroll: false }); } catch (error) { console.error(error); }
+  try { paint(compile(el.text.value, { shape: 'ar' }), { scroll: false }); } catch (error) { console.error(error); }
 }
 
 </script>

@@ -36,7 +36,7 @@
 
 <main>
   <section class="hero" id="top">
-    <p class="eyebrow" data-i18n="eyebrow">مجاني · بدون مفتاح · بدون سيرفر</p>
+    <p class="eyebrow" data-i18n="eyebrow">مجاني · بدون حساب · بدون سيرفر</p>
     <h1 class="hero-title">
       <span data-i18n="h1a">قولها على راحتك،</span>
       <span class="hero-title-2" data-i18n="h1b">وابعتها باختصار.</span>
@@ -44,7 +44,7 @@
     <p class="hero-sub" data-i18n="heroSub">بالعربي المصري، بالفصحى، أو بإنجليزي على قدك. تكتب أو تتكلم، وتاخد برومبت واحد نظيف، مع عدد التوكنز قبل وبعد، والموديل اللي ينفع للمهمة.</p>
     <div class="hero-actions">
       <a class="btn primary" href="#app" data-i18n="cta">جرّبها دلوقتي</a>
-      <span class="hero-note" data-i18n="heroNote">مفيش تسجيل ومفيش مفتاح. كل حاجة بتحصل على جهازك.</span>
+      <span class="hero-note" data-i18n="heroNote">مفيش تسجيل. من غير مفتاح بيطلع عربي، وبمفتاح مجاني بيطلع إنجليزي.</span>
     </div>
   </section>
 
@@ -59,6 +59,13 @@
       </div>
       <textarea id="text" dir="auto" rows="3" spellcheck="false"
         data-i18n-ph="ph" placeholder="مثال: عايز أعمل صفحة لعيادة، تكون بسيطة وتشتغل على الموبايل..."></textarea>
+      <div id="review" class="review" hidden>
+        <p class="review-line"><b data-i18n="reviewTitle">ده اللي سمعته</b> <span data-i18n="reviewNote">عدّله فوق لو محتاج، أو سجّل تاني.</span></p>
+        <div class="review-actions">
+          <button id="again" class="btn ghost" type="button" data-i18n="again">سجّل تاني</button>
+          <button id="confirm" class="btn primary grow" type="button" data-i18n="confirm">تمام، اختصر</button>
+        </div>
+      </div>
       <div class="input-actions">
         <button id="go" class="btn primary grow" type="submit" data-i18n="go">اختصر</button>
         <button id="mic" class="btn square" type="button" hidden aria-label="Voice input">
@@ -67,13 +74,6 @@
       </div>
       <p id="hint" class="hint" data-i18n="hint">أو اكتب عادي</p>
 
-      <div id="review" class="review" hidden>
-        <p class="review-line"><b data-i18n="reviewTitle">ده اللي سمعته</b> <span data-i18n="reviewNote">عدّله فوق لو محتاج، أو سجّل تاني.</span></p>
-        <div class="review-actions">
-          <button id="again" class="btn ghost" type="button" data-i18n="again">سجّل تاني</button>
-          <button id="confirm" class="btn primary grow" type="button" data-i18n="confirm">تمام، اختصر</button>
-        </div>
-      </div>
     </form>
 
     <section id="result" class="card result" hidden aria-live="polite">
@@ -165,7 +165,7 @@
     <path d="M6.2 9.4q1.6-2.1 3.2 0t3.2 0 3.2 0 1.9 0" fill="none" stroke="var(--ink)" stroke-width="1.9" stroke-linecap="round"/>
     <path d="M7.6 15.1h8.8" fill="none" stroke="var(--ink)" stroke-width="2.3" stroke-linecap="round"/>
   </svg>
-  <span data-i18n="footer">أوفلاين · بدون مفتاح · بدون سيرفر</span>
+  <span data-i18n="footer">أوفلاين · بدون حساب · بدون سيرفر</span>
 </footer>
 
 <script type="module" src="app.js"></script>

@@ -322,6 +322,7 @@ const LANG_OUT = DATA.regex.langOut.map(([source, lang]) => [new RegExp(source, 
 const TONE = DATA.regex.tone.map(([source, value]) => [new RegExp(source, 'i'), value]);
 const AUDIENCE = DATA.regex.audience.map(([source, value]) => [new RegExp(source, 'i'), value]);
 const FORMATS = DATA.regex.formats.map(([source, label]) => [new RegExp(source, 'i'), label]);
+const CONDITIONAL = /(?<![\w\u0600-\u06FF])(?:\u0644\u0648|\u0625\u0630\u0627|\u0627\u0630\u0627|\u0625\u0646|\u0627\u0646|\u0644\u0645\u0627|\u0628\u062d\u064a\u062b|\u0641\u064a \u062d\u0627\u0644|if|when|unless|in case)(?![\w\u0600-\u06FF])/gi;
 const ENTITIES = DATA.regex.entities.map((source) => new RegExp(source, 'g'));
 
 const wordPatterns = new Map();
@@ -441,8 +442,18 @@ export function analyze(text, compressedText = '') {
         constraints.push(ar ? '\u0627\u0644\u062A\u0642\u0646\u064A\u0627\u062A: ' + joined : 'stack: ' + joined);
       }
 
+      const marks = [];
+      CONDITIONAL.lastIndex = 0;
+      for (let found = CONDITIONAL.exec(clause); found; found = CONDITIONAL.exec(clause)) {
+        marks.push(found.index);
+        if (found.index === CONDITIONAL.lastIndex) CONDITIONAL.lastIndex += 1;
+      }
       for (const [pattern, label] of FORMATS) {
-        if (pattern.test(remainder)) formats.push(label);
+        const found = clause.match(pattern);
+        if (!found) continue;
+        const at = clause.indexOf(found[0]);
+        if (marks.some((mark) => mark < at)) continue;
+        formats.push(label);
       }
 
       for (let round = 0; round < 4; round += 1) {
@@ -466,7 +477,14 @@ export function analyze(text, compressedText = '') {
     }
   }
 
-  let task = taskClauses.join(ar ? '\u060C ' : ', ').trim();
+  let task;
+  if (taskClauses.length > 1 && ar) {
+    const rest = taskClauses.slice(1).map((item) => item.replace(/^\u0648\s+/, '').trim());
+    task = [taskClauses[0], ...rest].join('\u060C \u0648');
+  } else {
+    task = taskClauses.join(ar ? '\u060C ' : ', ');
+  }
+  task = task.trim();
   task = stripChars(task.replace(/(?:\s+(?:\u0648|and|\u062B\u0645))+\s*$/, ''));
 
   let kept = dedupe(constraints);
@@ -533,7 +551,10 @@ export function render(analysis, shape = 'mixed', level = 'full') {
   const lines = [];
 
   const role = roleFor(analysis, safeShape);
-  if (role && (level === 'full' || level === 'lean')) lines.push(`${labels.role}: ${role}.`);
+  if (role && (level === 'full' || level === 'lean')) {
+    const prefix = arabicLabels ? '\u0623\u0646\u062A ' : 'You are ';
+    lines.push(`${labels.role}: ${prefix}${role}.`);
+  }
 
   const task = (analysis.task || '').trim().replace(/\.+$/, '');
   if (task) lines.push(`${labels.task}: ${task}.`);
@@ -557,7 +578,7 @@ export function render(analysis, shape = 'mixed', level = 'full') {
   return lines.join('\n').trim();
 }
 
-export function renderAdaptive(analysis, sourceTokens, shape = 'mixed', minGain = 0.03) {
+export function renderAdaptive(analysis, sourceTokens, shape = 'mixed', minGain = 0.05) {
   const floor = sourceTokens * (1 - minGain);
   for (const level of LEVELS) {
     const candidate = render(analysis, shape, level);
