@@ -1,0 +1,217 @@
+{
+ "ar_excel": {
+  "input": "بص يا معلم انا عندي مشروع صغير كده عبارة عن سكربت بايثون بيقرا شيت اكسيل فيه بيانات العملاء وانا عايزه ينضف البيانات دي يعني يشيل المسافات الزيادة ويرتب الارقام ويشيل التكرار وبعدين يطلعلي تقرير بسيط بالعربي بس مش عايزه يطول اوي يعني صفحة واحدة كفاية وكمان لو فيه ايميل غلط يقولي عليه وبلاش تستخدم مكتبات كتير عشان مش عايز اعقد الدنيا ولو سمحت متكتبش شرح زيادة انا عايز الكود بس وشكرا",
+  "shape": "mixed",
+  "prompt": "Role: a senior software engineer.\nTask: مشروع script بايثون بيقرا sheet Excel بيانات العملاء ينضف البيانات يشيل المسافات الزيادة ويرتب الارقام ويشيل التكرار يطلعلي تقرير لو email غلط يقولي عليه.\nConstraints: 1 صفحة كحد أقصى; الإخراج بالعربية; بدون مكتبات كتير; بدون شرح زيادة; بدون تعقيد.\nOutput: email, report.\nSuccess: الكود يعمل من غير أخطاء على مدخلات حقيقية.",
+  "before": 174,
+  "after": 149,
+  "level": "full",
+  "taskType": "coding",
+  "language": "ar",
+  "dialect": "egyptian",
+  "category": "coding",
+  "model": "GPT-6.3 Astra",
+  "glossary": [
+   [
+    "سكربت",
+    "script"
+   ],
+   [
+    "شيت",
+    "sheet"
+   ],
+   [
+    "اكسيل",
+    "Excel"
+   ],
+   [
+    "ايميل",
+    "email"
+   ],
+   [
+    "كود",
+    "code"
+   ]
+  ]
+ },
+ "ar_post": {
+  "input": "بص يا احمد انا دلوقتي عايزك تساعدني في حاجة، انا عايز اعمل بوست على لينكد ان عن المكتبة اللي انا عملتها، المكتبة دي مكتبة بايثون انا اللي عملتها بنفسي يعني، وعايز البوست يبقى بالانجليزي، ويكون قصير يعني مش طويل اوي، يعني حوالي 150 كلمة كده، ومش عايزه يبقى فيه مبالغة ولا كلام كبير، عايزه يتكلم عن ان المكتبة دي بتسهل شغل الناس، والكلام يبقى بسيط ومفهوم، وميكونش فيه اخطاء انجليزي، ولو سمحت اكتبه بشكل احترافي شيك كده ينفع انشره على طول، وشكرا ليك يا صاحبي",
+  "shape": "mixed",
+  "prompt": "Role: an experienced editor.\nTask: تساعدني في حاجة، اعمل بوست على لينكد ان عن المكتبة اللي عملتها، المكتبة مكتبة بايثون اللي عملتها بنفسي، البوست يبقى، ويكون مش طويل، يتكلم عن ان المكتبة بتسهل شغل الناس، والكلام يبقى مفهوم، وميكونش اخطاء انجليزي، اكتبه بشكل احترافي شيك ينفع انشره على طول.\nConstraints: الإخراج بالإنجليزية; حد أقصى 150 كلمة; بدون مبالغة.\nSuccess: النص يغطي كل نقطة مطلوبة ويلتزم بالشكل والطول.",
+  "before": 207,
+  "after": 175,
+  "level": "full",
+  "taskType": "writing",
+  "language": "ar",
+  "dialect": "egyptian",
+  "category": "arabic_heavy",
+  "model": "Gemini 3.8 Flash",
+  "glossary": []
+ },
+ "ar_glossary": {
+  "input": "اعمل ديبلويمنت للايجينتس على السيرفر وغير الفيرجن في الباكدج",
+  "shape": "mixed",
+  "prompt": "Task: اعمل deployment agents على server وغير version في package.",
+  "before": 29,
+  "after": 20,
+  "level": "lean",
+  "taskType": "other",
+  "language": "mixed",
+  "dialect": "unknown",
+  "category": "arabic_heavy",
+  "model": "Gemini 3.8 Flash",
+  "glossary": [
+   [
+    "ديبلويمنت",
+    "deployment"
+   ],
+   [
+    "ايجينتس",
+    "agents"
+   ],
+   [
+    "سيرفر",
+    "server"
+   ],
+   [
+    "فيرجن",
+    "version"
+   ],
+   [
+    "باكدج",
+    "package"
+   ]
+  ]
+ },
+ "ar_shape": {
+  "input": "اكتب لي رسالة قصيرة للعميل بالعربي عن الفاتورة",
+  "shape": "ar",
+  "prompt": "المهمة: اكتب لي رسالة للعميل عن الفاتورة.",
+  "before": 21,
+  "after": 18,
+  "level": "minimal",
+  "taskType": "writing",
+  "language": "ar",
+  "dialect": "unknown",
+  "category": "arabic_heavy",
+  "model": "Gemini 3.8 Flash",
+  "glossary": []
+ },
+ "en_messy": {
+  "input": "hey so basically i was wondering if you could maybe help me write a python script that reads an excel file with customer data and cleans it up, like remove extra spaces, fix the numbers, remove duplicates, and then also give me a short report about it in english, one page max, and please don't use too many libraries, and honestly just give me the code, thanks so much",
+  "shape": "mixed",
+  "prompt": "Role: a senior software engineer.\nTask: write a python script that reads an excel file with customer data and cleans it up, remove extra spaces, fix the numbers, remove duplicates, give me a report about it, and give me the code.\nConstraints: output in English; at most 1 page(s); avoid extra libraries.",
+  "before": 103,
+  "after": 88,
+  "level": "lean",
+  "taskType": "coding",
+  "language": "en",
+  "dialect": "unknown",
+  "category": "coding",
+  "model": "GPT-6.3 Astra",
+  "glossary": []
+ },
+ "en_short": {
+  "input": "write a python script that cleans an excel sheet",
+  "shape": "mixed",
+  "prompt": "Task: write a python script that cleans an excel sheet.",
+  "before": 15,
+  "after": 17,
+  "level": "minimal (the request was already tight)",
+  "taskType": "data",
+  "language": "en",
+  "dialect": "unknown",
+  "category": "coding",
+  "model": "GPT-6.3 Astra",
+  "glossary": []
+ },
+ "ar_short": {
+  "input": "اكتب سكربت بايثون",
+  "shape": "mixed",
+  "prompt": "Task: اكتب script بايثون.",
+  "before": 8,
+  "after": 9,
+  "level": "minimal (the request was already tight)",
+  "taskType": "coding",
+  "language": "mixed",
+  "dialect": "unknown",
+  "category": "coding",
+  "model": "GPT-6.3 Astra",
+  "glossary": [
+   [
+    "سكربت",
+    "script"
+   ]
+  ]
+ },
+ "ar_json": {
+  "input": "حلل البيانات دي ورجع النتيجة json في جدول",
+  "shape": "mixed",
+  "prompt": "Task: حلل البيانات ورجع النتيجة json في جدول.",
+  "before": 17,
+  "after": 18,
+  "level": "minimal (the request was already tight)",
+  "taskType": "analysis",
+  "language": "ar",
+  "dialect": "egyptian",
+  "category": "arabic_heavy",
+  "model": "Gemini 3.8 Flash",
+  "glossary": []
+ },
+ "ar_prohibition": {
+  "input": "بلاش تستخدم مكتبات كتير ولو سمحت متكتبش شرح زيادة",
+  "shape": "mixed",
+  "prompt": "Task: بلاش تستخدم مكتبات كتير متكتبش شرح زيادة.",
+  "before": 22,
+  "after": 20,
+  "level": "minimal",
+  "taskType": "coding",
+  "language": "ar",
+  "dialect": "egyptian",
+  "category": "coding",
+  "model": "GPT-6.3 Astra",
+  "glossary": []
+ },
+ "en_vision": {
+  "input": "look at this screenshot of my dashboard and tell me what is wrong with the layout",
+  "shape": "mixed",
+  "prompt": "Task: look at this screenshot of my dashboard and tell me what is wrong with the layout.",
+  "before": 22,
+  "after": 24,
+  "level": "minimal (the request was already tight)",
+  "taskType": "other",
+  "language": "en",
+  "dialect": "unknown",
+  "category": "quick_chat",
+  "model": "Gemini 3.8 Flash",
+  "glossary": []
+ },
+ "ar_longdoc": {
+  "input": "لخص المستند الطويل ده في صفحتين",
+  "shape": "mixed",
+  "prompt": "Task: لخص المستند الطويل في صفحتين.",
+  "before": 14,
+  "after": 15,
+  "level": "minimal (the request was already tight)",
+  "taskType": "summarise",
+  "language": "ar",
+  "dialect": "unknown",
+  "category": "arabic_heavy",
+  "model": "Gemini 3.8 Flash",
+  "glossary": []
+ },
+ "ar_plan": {
+  "input": "اعمل خطة لمشروع لمدة شهر",
+  "shape": "mixed",
+  "prompt": "Task: اعمل خطة لمشروع لمدة شهر.",
+  "before": 11,
+  "after": 13,
+  "level": "minimal (the request was already tight)",
+  "taskType": "planning",
+  "language": "ar",
+  "dialect": "egyptian",
+  "category": "arabic_heavy",
+  "model": "Gemini 3.8 Flash",
+  "glossary": []
+ }
+}
