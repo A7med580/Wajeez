@@ -1,6 +1,6 @@
 // Cache the shell so the app opens with no network at all. Nothing here ever
 // talks to a server: every file is one of our own.
-const CACHE = 'wajeez-v1';
+const CACHE = 'wajeez-v2';
 const SHELL = [
   './',
   './index.html',

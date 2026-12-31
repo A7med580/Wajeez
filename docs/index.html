@@ -66,6 +66,14 @@
         </button>
       </div>
       <p id="hint" class="hint" data-i18n="hint">أو اكتب عادي</p>
+
+      <div id="review" class="review" hidden>
+        <p class="review-line"><b data-i18n="reviewTitle">ده اللي سمعته</b> <span data-i18n="reviewNote">عدّله فوق لو محتاج، أو سجّل تاني.</span></p>
+        <div class="review-actions">
+          <button id="again" class="btn ghost" type="button" data-i18n="again">سجّل تاني</button>
+          <button id="confirm" class="btn primary grow" type="button" data-i18n="confirm">تمام، اختصر</button>
+        </div>
+      </div>
     </form>
 
     <section id="result" class="card result" hidden aria-live="polite">
@@ -94,11 +102,21 @@
         <p class="why" id="why" dir="auto"></p>
       </div>
 
+      <p class="writer" id="writer" dir="auto"></p>
+
       <div class="result-actions">
         <button id="copy" class="btn primary grow" type="button" data-i18n="copy">انسخ</button>
         <button id="reset" class="btn ghost" type="button" data-i18n="reset">من الأول</button>
       </div>
       <p class="matters" data-i18n="matters">التوفير الأكبر مش في عدد التوكنز: البرومبت الغامض بيجيب إجابة غلط وإعادة، والمنظم مبيجيبش. الرقم اللي فوق مقاس، ومش مخترع.</p>
+
+      <div id="keyrow" class="keyrow" hidden>
+        <p class="key-line" data-i18n="keyLine">عايزها تطلع إنجليزي؟ حط مفتاح Groq المجاني مرة واحدة، وبيتخزن على جهازك بس.</p>
+        <div class="key-actions">
+          <input id="key" class="key-input" type="password" dir="ltr" placeholder="gsk_..." autocomplete="off" spellcheck="false">
+          <button id="savekey" class="btn ghost" type="button" data-i18n="keySave">احفظ</button>
+        </div>
+      </div>
     </section>
   </section>
 

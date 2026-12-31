@@ -1,4 +1,4 @@
-import { compile } from './wajeez.js';
+import { compile, estimateTokens } from './wajeez.js';
 
 const STRINGS = {
   ar: {
@@ -36,13 +36,22 @@ const STRINGS = {
     proofNote: 'توكن، بعد ما اتشال ١٧ حشو و٥ مصطلحات اتظبطت',
     qaTitle: 'أسئلة سريعة',
     q1: 'مجاني؟', a1: 'أيوه، ومفيش نسخة مدفوعة ولا اشتراك.',
-    q2: 'محتاج مفتاح أو حساب؟', a2: 'لأ. مفيش API ولا تسجيل ولا سيرفر.',
-    q3: 'كلامي بيروح فين؟', a3: 'مكانش. كل الحساب بيحصل جوه المتصفح، ومفيش أي طلب بيتطلع بره.',
+    q2: 'محتاج مفتاح أو حساب؟', a2: 'مش لازم. التطبيق شغال من غير مفتاح. لو عايز البرومبت يطلع إنجليزي، بتحط مفتاح Groq المجاني مرة واحدة وبيتخزن على جهازك.',
+    q3: 'كلامي بيروح فين؟', a3: 'من غير مفتاح، مفيش أي طلب بيطلع من جهازك. لو حطيت مفتاح، كلامك بيروح لـ Groq عشان يكتب البرومبت، وبس.',
     footer: 'أوفلاين · بدون مفتاح · بدون سيرفر',
     noSpeech: 'المتصفح ده مش بيدعم الصوت، اكتب عادي.',
     perm: 'محتاج إذن الميكروفون',
     empty: 'اكتب حاجة الأول',
     failed: 'حصلت مشكلة، جرّب تاني',
+    reviewTitle: 'ده اللي سمعته.',
+    reviewNote: 'عدّله فوق لو محتاج، أو سجّل تاني.',
+    again: 'سجّل تاني',
+    confirm: 'تمام، اختصر',
+    working: 'بيكتبها بالإنجليزي…',
+    writerLocal: 'مكتوب بمحرك التطبيق، بالعربي، من غير مفتاح.',
+    writerModel: 'مكتوب بالإنجليزي · ',
+    keySave: 'احفظ',
+    keyBad: 'المفتاح مش مقبول، اتأكد منه',
     switchTo: 'English',
     fieldLabels: { Role: 'الدور', Task: 'المطلوب', Constraints: 'الشروط', Output: 'الناتج', Success: 'معايير النجاح', Example: 'مثال' },
   },
@@ -81,13 +90,22 @@ const STRINGS = {
     proofNote: 'tokens, after 17 filler phrases and 5 glossary terms were fixed',
     qaTitle: 'Quick questions',
     q1: 'Is it free?', a1: 'Yes, and there is no paid tier or subscription.',
-    q2: 'Do I need a key or an account?', a2: 'No. No API, no sign-up, no server.',
-    q3: 'Where does my text go?', a3: 'Nowhere. All of it runs inside the browser, and no request leaves the page.',
+    q2: 'Do I need a key or an account?', a2: 'Not to use it. The app runs with no key. If you want the prompt written in English, you add a free Groq key once and it stays on your device.',
+    q3: 'Where does my text go?', a3: 'With no key, nothing leaves your device. With a key, your words go to Groq so it can write the prompt, and nowhere else.',
     footer: 'offline · no key · no server',
     noSpeech: 'This browser has no speech support. Typing works fine.',
     perm: 'Microphone permission is needed',
     empty: 'Type something first',
     failed: 'Something went wrong, try again',
+    reviewTitle: 'This is what I heard.',
+    reviewNote: 'Edit it above if you need to, or record again.',
+    again: 'Record again',
+    confirm: 'Good, condense',
+    working: 'Writing it in English…',
+    writerLocal: 'Written by the app engine, in Arabic, with no key.',
+    writerModel: 'Written in English · ',
+    keySave: 'Save',
+    keyBad: 'That key was refused, check it',
     switchTo: 'ع',
     fieldLabels: {},
   },
@@ -100,7 +118,28 @@ const el = {
   saved: $('saved'), model: $('model'), provider: $('provider'), why: $('why'),
   copy: $('copy'), reset: $('reset'), lang: $('lang'), recPill: $('rec-pill'),
   install: $('install'), top: document.querySelector('.top'), inputCard: document.querySelector('.input'),
+  review: $('review'), again: $('again'), confirm: $('confirm'), writer: $('writer'),
+  keyrow: $('keyrow'), key: $('key'), savekey: $('savekey'),
 };
+
+// The one model call the app can make. Free tier, no card, and the key lives in
+// this browser only: the site is public, so a key in the repo would be public too.
+const LLM = {
+  url: 'https://api.groq.com/openai/v1/chat/completions',
+  model: 'openai/gpt-oss-20b',
+  name: 'Groq · gpt-oss-20b',
+  system: [
+    'You turn a messy request into one clean, lean prompt in English.',
+    'The request may be Egyptian Arabic, Modern Standard Arabic, rough English, or a mix.',
+    'Keep every requirement, constraint, name, number, file name and technical term the person stated.',
+    'Drop greetings, filler, hedging, repetition and thanks.',
+    'Never invent a requirement they did not state, and never add a preamble or an explanation.',
+    'Output the prompt only, as short labelled lines: Role, Task, Constraints, Output, Done when.',
+    'Leave a label out when the person said nothing for it. Keep it under 120 words.',
+  ].join(' '),
+};
+
+const getKey = () => localStorage.getItem('wajeez.key') || '';
 
 let lang = localStorage.getItem('wajeez.lang') === 'en' ? 'en' : 'ar';
 let lastResult = null;
@@ -211,6 +250,12 @@ function paint(result, { scroll = true } = {}) {
   el.copy.textContent = t('copy');
   el.copy.classList.remove('done');
 
+  if (el.writer) {
+    if (result.writer === 'model') el.writer.textContent = t('writerModel') + (result.writerName || LLM.name);
+    else el.writer.textContent = t('writerLocal');
+    el.writer.dir = 'auto';
+  }
+
   el.result.hidden = false;
   el.result.classList.remove('pop');
   void el.result.offsetWidth;
@@ -222,17 +267,87 @@ function paint(result, { scroll = true } = {}) {
 }
 
 function submit() {
+  return run(false);
+}
+
+function withPrompt(result, prompt) {
+  const after = estimateTokens(prompt);
+  const saved = result.before - after;
+  return {
+    ...result,
+    prompt,
+    after,
+    saved,
+    savedPercent: result.before > 0 ? Math.round((saved * 1000) / result.before) / 10 : 0,
+  };
+}
+
+async function llmCompile(text, key) {
+  const response = await fetch(LLM.url, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${key}` },
+    body: JSON.stringify({
+      model: LLM.model,
+      temperature: 0.2,
+      max_tokens: 600,
+      messages: [
+        { role: 'system', content: LLM.system },
+        { role: 'user', content: text },
+      ],
+    }),
+  });
+  if (!response.ok) {
+    const body = await response.text().catch(() => '');
+    throw new Error(`groq ${response.status} ${body.slice(0, 120)}`);
+  }
+  const data = await response.json();
+  const prompt = (data.choices && data.choices[0] && data.choices[0].message
+    ? data.choices[0].message.content
+    : '').trim();
+  if (!prompt) throw new Error('groq returned nothing');
+  return prompt;
+}
+
+async function run(fromConfirm) {
   const value = el.text.value.trim();
   if (!value) {
     el.hint.textContent = t('empty');
     el.text.focus();
     return;
   }
+  el.review.hidden = true;
+
+  let local;
   try {
-    paint(compile(value));
+    local = compile(value);
   } catch (error) {
     el.hint.textContent = t('failed');
     console.error(error);
+    return;
+  }
+
+  const key = getKey();
+  if (!key) {
+    paint({ ...local, writer: 'local' });
+    el.keyrow.hidden = false;
+    return;
+  }
+
+  const label = el.go.textContent;
+  el.go.disabled = true;
+  el.go.textContent = t('working');
+  try {
+    const english = await llmCompile(value, key);
+    paint({ ...withPrompt(local, english), writer: 'model', writerName: LLM.name });
+    el.keyrow.hidden = true;
+  } catch (error) {
+    console.error(error);
+    paint({ ...local, writer: 'local', writerFailed: true });
+    el.keyrow.hidden = false;
+    el.hint.textContent = t('keyBad');
+  } finally {
+    el.go.disabled = false;
+    el.go.textContent = fromConfirm ? t('go') : (label || t('go'));
   }
 }
 
@@ -258,6 +373,28 @@ el.text.addEventListener('keydown', (event) => {
 el.text.addEventListener('input', () => {
   localStorage.setItem('wajeez.draft', el.text.value);
   grow();
+});
+
+el.again.addEventListener('click', () => {
+  el.review.hidden = true;
+  el.text.value = '';
+  localStorage.setItem('wajeez.draft', '');
+  grow();
+  if (recognition) el.mic.click();
+});
+
+el.confirm.addEventListener('click', () => {
+  run(true);
+});
+
+el.savekey.addEventListener('click', () => {
+  const value = el.key.value.trim();
+  if (!value) return;
+  localStorage.setItem('wajeez.key', value);
+  el.key.value = '';
+  el.keyrow.hidden = true;
+  el.hint.textContent = t('hint');
+  if (el.text.value.trim()) run(true);
 });
 
 el.copy.addEventListener('click', async () => {
@@ -342,6 +479,7 @@ if (SpeechRecognition) {
   recognition.addEventListener('end', () => {
     setListening(false);
     if (!el.hint.textContent) el.hint.textContent = t('hint');
+    if (el.text.value.trim()) el.review.hidden = false;
   });
 
   recognition.addEventListener('error', (event) => {
